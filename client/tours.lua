@@ -111,7 +111,7 @@ end
 local function sendAway(heli)
     local at, list = Tours[tour.tour].pickup, people
     people = {}
-    for i, ped in ipairs(list) do if DoesEntityExist(ped) then TaskLeaveVehicle(ped, heli, 0) end end
+    for _, ped in ipairs(list) do if DoesEntityExist(ped) then TaskLeaveVehicle(ped, heli, 0) end end
     CreateThread(function()
         Wait(3500)
         for _, ped in ipairs(list) do if DoesEntityExist(ped) then TaskGoStraightToCoord(ped, at.x, at.y, at.z, 1.4, 15000, 0.0, 0.5) end end
@@ -140,9 +140,10 @@ end)
 local function show(id, i, heli)
     if looking then return end
     looking = true
+    local at = Tours[tour.tour].places[i].at
     local res = C.request('look', id, i)
     if res then
-        focus(heli, Tours[tour and tour.tour or 1].places[i].at, res.seconds)
+        focus(heli, at, res.seconds)
         Wait(150)
         res = tour and tour.id == id and C.request('lookDone', id, i)
         if res then C.notify(res.right and 'place_calm' or 'place_rough', res.right and 'success' or 'warn') end

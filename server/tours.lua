@@ -40,11 +40,7 @@ local function refund(j)
     if not g or not g.paid then return end
     g.paid = false
     local src = H.srcOf[g.cid]
-    if src and core:AddMoney(src, 'bank', g.price, 'refund:helitours') then return H.notify(src, 'guest_refund', 'info', g.price) end
-    CreateThread(function()
-        local ok = H.guard(function() assert(exports['rsg-core']:OfflineMoney(g.cid, 'bank', g.price, 'refund:helitours')) end)
-        if not ok then print(('^1[rsg-helitours] $%d for %s could not be paid back^0'):format(g.price, g.cid)) end
-    end)
+    if core:PayCharacter(g.cid, 'bank', g.price, 'refund:helitours') and src then H.notify(src, 'guest_refund', 'info', g.price) end
 end
 
 -- lost: the helicopter is gone.

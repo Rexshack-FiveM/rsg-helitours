@@ -75,6 +75,11 @@ Tested outside the game only. Look at:
 7. Rough flying: whether 15 of 1,000 body damage is a fair limit.
 8. The pay, the prices and the number of tourists.
 
+## 1.0.1: fixes
+- The money of a sale or a refund is no longer lost when the owner leaves the server at that moment. Needs rsg-core 2.24.0.
+- A guest who leaves the server just before their tour is called off gets the price back (before, it could be lost).
+- Unused styles are gone.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

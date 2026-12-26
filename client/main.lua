@@ -30,7 +30,6 @@ function C.model(name)
     local hash = joaat(name)
     return IsModelInCdimage(hash) and load(RequestModel, HasModelLoaded, hash) and hash or nil
 end
-function C.dict(name) return DoesAnimDictExist(name) and load(RequestAnimDict, HasAnimDictLoaded, name) end
 
 ---------------------------------------------------------------- spots: rsg-target, or a marker and the E key
 -- A spot: pos, radius, dist, first (goes before the others with the E key), and options = { { name, label, icon, can, act }, ... }. can has to be quick: rsg-target asks it often.

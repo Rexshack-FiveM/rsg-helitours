@@ -27,6 +27,11 @@ See DOCS.md for details.
 ## Discord log
 Channel `helitours`: `set rsg_webhook_helitours "https://discord.com/api/webhooks/..."` in server.cfg, or the default `rsg_webhook`. See DOCS.md for what is logged.
 
+## 1.0.1: fixes
+- The money of a sale or a refund is no longer lost when the owner leaves the server at that moment. Needs rsg-core 2.24.0.
+- A guest who leaves the server just before their tour is called off gets the price back (before, it could be lost).
+- Unused styles are gone.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

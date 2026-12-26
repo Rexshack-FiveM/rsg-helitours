@@ -72,7 +72,7 @@ H.on('buy', function(src, shown)
     local ok, n = pcall(MySQL.update.await, "UPDATE rsg_helitours SET owner = ?, owner_name = ?, price = ?, data = ? WHERE id = 1 AND owner = ''", { cid, name, price, json.encode(d) })
     trading = false
     if not ok or n ~= 1 then
-        core:AddMoney(src, 'bank', price, 'refund:helitours')
+        core:PayCharacter(cid, 'bank', price, 'refund:helitours')
         return fail('err_generic')
     end
     H.owner, H.ownerName, H.price, H.d = cid, name, price, d
@@ -98,8 +98,8 @@ H.on('sell', function(src, shown)
         H.d.safe = H.d.safe + safe
         return fail('err_generic')
     end
-    if back > 0 then core:AddMoney(src, 'bank', back, 'refund:helitours') end
-    if safe > 0 then core:AddMoney(src, 'bank', safe, 'business:helitours') end
+    if back > 0 then core:PayCharacter(cid, 'bank', back, 'refund:helitours') end
+    if safe > 0 then core:PayCharacter(cid, 'bank', safe, 'business:helitours') end
     H.log(Config.LogOwner, 'sold', src, 'Helicopter tours company sold', 'alert', { { name = 'Returned', value = '$' .. back }, { name = 'Safe', value = '$' .. safe } })
     return { ok = true, close = true, msg = 'sold', args = { back + safe } }
 end)
