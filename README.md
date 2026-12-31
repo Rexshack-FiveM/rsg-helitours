@@ -32,6 +32,9 @@ Channel `helitours`: `set rsg_webhook_helitours "https://discord.com/api/webhook
 - A guest who leaves the server just before their tour is called off gets the price back (before, it could be lost).
 - Unused styles are gone.
 
+## 1.1.0: the owner on the map
+The icon on the map shows who owns the business: Higgins Helitours (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. `Config.BlipOwner` sets how it is written; `false` leaves the owner out.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

@@ -51,6 +51,7 @@ Config.Booking = { enabled = true, price = 250, max = 5, minutes = 15, again = 6
 Config.Reputation = { round = { citizen = 2 } }
 
 Config.Blip = { sprite = 64, colour = 46, scale = 0.8 } -- everybody sees it. false for none
+Config.BlipOwner = '%s (%s)' -- name on the map once it has an owner: the business, then the owner. false leaves the owner out
 
 Config.LogRows = 30          -- lines of history on the page
 Config.LogKeepDays = 30

@@ -93,13 +93,17 @@ local function blip(at, look, text, short)
     EndTextCommandSetBlipName(b)
     return b
 end
+-- The name on the map of a business with an owner.
+local function named(label, owner)
+    return Config.BlipOwner and owner and Config.BlipOwner:format(label, (owner:gsub('~', ''))) or label
+end
 local home
 local function drop() if home and DoesBlipExist(home) then RemoveBlip(home) end home = nil end
 
 RegisterNetEvent('rsg-helitours:client:mine', function(m)
     C.role, C.owned = m.role, m.owned
     drop()
-    if m.owned ~= nil and Config.Blip then home = blip(Places.door, Config.Blip, L(C.owned and 'company_name' or 'blip_sale'), true) end
+    if m.owned ~= nil and Config.Blip then home = blip(Places.door, Config.Blip, C.owned and named(L('company_name'), m.owner) or L('blip_sale'), true) end
 end)
 
 local up = vector3(0.0, 0.0, 1.0)

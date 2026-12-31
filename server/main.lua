@@ -144,7 +144,7 @@ end
 ---------------------------------------------------------------- players
 function H.sendMine(src)
     local cid = core:GetCitizenId(src)
-    if cid then TriggerClientEvent('rsg-helitours:client:mine', src, { role = H.role(cid), owned = H.owned() }) end
+    if cid then TriggerClientEvent('rsg-helitours:client:mine', src, { role = H.role(cid), owned = H.owned(), owner = H.owned() and H.ownerName or nil }) end
 end
 local function arrived(src)
     local cid = core:GetCitizenId(src)

@@ -1,6 +1,6 @@
 # rsg-helitours: documentation
 
-Version 1.0.0. The door, the pads, the roofs where tourists wait, the office and the helicopter come from the game's scripts `am_mp_sb_heli_tours.c` and `fm_content_helitours_tour.c`. The places of the landmarks are not in those scripts; they are estimates. The server decides about money, fuel, places and times; the client shows them.
+Version 1.1.0. The door, the pads, the roofs where tourists wait, the office and the helicopter come from the game's scripts `am_mp_sb_heli_tours.c` and `fm_content_helitours_tour.c`. The places of the landmarks are not in those scripts; they are estimates. The server decides about money, fuel, places and times; the client shows them.
 
 ## Files
 | File | What it does |
@@ -79,6 +79,9 @@ Tested outside the game only. Look at:
 - The money of a sale or a refund is no longer lost when the owner leaves the server at that moment. Needs rsg-core 2.24.0.
 - A guest who leaves the server just before their tour is called off gets the price back (before, it could be lost).
 - Unused styles are gone.
+
+## Owner on the map (1.1.0)
+The icon on the map shows who owns the business: Higgins Helitours (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. `Config.BlipOwner` sets how it is written; `false` leaves the owner out. The server sends the name saved with the purchase (`owner_name`). Not tested in game yet.
 
 ## Support
 - https://buymeacoffee.com/rexshack
